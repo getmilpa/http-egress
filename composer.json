@@ -1,0 +1,76 @@
+{
+    "name": "milpa/http-egress",
+    "description": "Opt-in PSR-18 client for destination checks, DNS pinning, manual redirects and bounded HTTP responses.",
+    "keywords": [
+        "milpa",
+        "psr-18",
+        "http",
+        "egress",
+        "curl"
+    ],
+    "type": "milpa-capability",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/getmilpa/http-egress",
+    "authors": [
+        {
+            "name": "Rodrigo Vicente - TeamX Agency",
+            "homepage": "https://x.com/rodrigoteamx"
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^2.0"
+    },
+    "suggest": {
+        "ext-curl": "Required by the default transport.",
+        "ext-intl": "Validate international domain names in ASCII IDNA form."
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "milpa/core": ">=0.15 <1.0",
+        "milpa/phpstan-rules": "^0.2.1",
+        "nyholm/psr7": "^1.8",
+        "phpstan/phpdoc-parser": "^2.3",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Milpa\\HttpEgress\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Milpa\\HttpEgress\\Tests\\": "tests/",
+            "Milpa\\Docs\\": "vendor/milpa/core/tools/gen-docs/"
+        }
+    },
+    "extra": {
+        "milpa": {
+            "capability": {
+                "id": "http-egress",
+                "title": "Validate HTTP destinations and bound each response",
+                "unlocks": [
+                    "Milpa\\HttpEgress\\EgressClient",
+                    "Milpa\\HttpEgress\\EgressConfig",
+                    "Milpa\\HttpEgress\\EgressException",
+                    "Milpa\\HttpEgress\\IpPolicy",
+                    "Milpa\\HttpEgress\\HostResolverInterface",
+                    "Milpa\\HttpEgress\\NativeHostResolver",
+                    "Milpa\\HttpEgress\\ResolvedTarget",
+                    "Milpa\\HttpEgress\\EgressTransportInterface",
+                    "Milpa\\HttpEgress\\CurlEgressTransport"
+                ],
+                "provides": [
+                    "http.egress"
+                ],
+                "briefing": "Composer autoloads milpa/http-egress (omit from plugin requires). In Milpa\\HttpEgress, use new EgressClient(new EgressConfig(allowedHosts: [$host], maxRedirects: 0, maxResponseBytes: 1048576), $responses, $streams) with PSR-17 response and stream factories. Call sendRequest($request) with PSR-7. HTTPS on port 443 by default. Each hop checks all resolved addresses and pins one via ext-curl. A leading dot allows subdomains only. Catch EgressException. HTTP error responses retain their status.",
+                "contracts": {
+                    "http.egress": "Milpa\\HttpEgress\\EgressClient"
+                }
+            }
+        }
+    }
+}
